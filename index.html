@@ -1,0 +1,1831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Poly°Tech° Baramulla — Diploma & Competitive Exam Materials</title>
+<meta name="description" content="Free PYQs, notes, model papers and books for Electrical Engineering Diploma semester exams and competitive exams like RRB JE, SSC JE, NHPC JE & JKSSB JE." />
+<meta name="theme-color" content="#05080f" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E" />
+
+<style>
+/* ============================================================
+   POLY°TECH° BARAMULLA — STYLES
+   ============================================================ */
+:root{
+  --bg:#05080f;
+  --text:#e8eefc;
+  --muted:#93a1bb;
+  --stroke:rgba(255,255,255,.10);
+  --panel:rgba(255,255,255,.05);
+  --panel-2:rgba(255,255,255,.08);
+  --cyan:#22d3ee;
+  --violet:#a855f7;
+  --amber:#fbbf24;
+  --green:#34d399;
+  --rose:#fb7185;
+  --radius:18px;
+  --shadow:0 24px 60px -26px rgba(0,0,0,.95);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Segoe UI",system-ui,-apple-system,"Inter",Roboto,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  overflow-x:hidden;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+
+/* ---------- Background wallpaper ---------- */
+.bg-layer{
+  position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:url("https://ik.imagekit.io/iaugpw6m9/29926.jpg?updatedAt=1796653691409") center/cover no-repeat;
+  filter:saturate(.9) brightness(.52);
+}
+.bg-layer::after{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(900px 520px at 10% -8%, rgba(34,211,238,.22), transparent 62%),
+    radial-gradient(900px 520px at 90% 2%, rgba(168,85,247,.22), transparent 62%),
+    linear-gradient(180deg, rgba(5,8,15,.70) 0%, rgba(5,8,15,.93) 55%, rgba(5,8,15,.98) 100%);
+}
+
+/* ---------- Top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:60;
+  display:flex;align-items:center;gap:16px;
+  padding:12px 22px;
+  background:rgba(6,10,20,.72);
+  backdrop-filter:blur(16px) saturate(140%);
+  -webkit-backdrop-filter:blur(16px) saturate(140%);
+  border-bottom:1px solid var(--stroke);
+}
+.brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.brand-mark{
+  width:38px;height:38px;border-radius:12px;
+  display:grid;place-items:center;font-size:19px;
+  background:linear-gradient(135deg,var(--cyan),var(--violet));
+  box-shadow:0 0 22px rgba(34,211,238,.45);
+}
+.brand-text{
+  font-weight:800;font-size:1.05rem;letter-spacing:.4px;white-space:nowrap;
+  background:linear-gradient(90deg,#e8eefc,#9be7f5,#c4a6f7);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.brand-text .deg{color:var(--amber);-webkit-text-fill-color:var(--amber)}
+.brand-text em{
+  font-style:normal;font-size:.66rem;letter-spacing:2px;text-transform:uppercase;
+  display:block;color:var(--muted);-webkit-text-fill-color:var(--muted);font-weight:600;
+}
+
+.nav{display:flex;align-items:center;gap:4px;margin-left:6px}
+.nav a{
+  padding:8px 13px;border-radius:10px;font-size:.87rem;font-weight:600;
+  color:#c3cee3;transition:.2s;white-space:nowrap;
+}
+.nav a:hover{background:var(--panel);color:#fff}
+.nav a.active{
+  color:#04121a;
+  background:linear-gradient(135deg,var(--cyan),#67e8f9);
+  box-shadow:0 6px 20px -8px var(--cyan);
+}
+
+.search-wrap{flex:1;min-width:120px;display:flex;justify-content:flex-end}
+.search-wrap input{
+  width:100%;max-width:340px;
+  padding:9px 15px;border-radius:999px;
+  background:var(--panel);border:1px solid var(--stroke);
+  outline:none;font-size:.86rem;transition:.25s;
+}
+.search-wrap input::placeholder{color:#7c8aa5}
+.search-wrap input:focus{
+  border-color:rgba(34,211,238,.65);
+  background:rgba(34,211,238,.08);
+  box-shadow:0 0 0 4px rgba(34,211,238,.12);
+  max-width:400px;
+}
+.menu-btn{
+  display:none;width:42px;height:42px;border-radius:12px;
+  background:var(--panel);border:1px solid var(--stroke);
+  place-items:center;font-size:1.15rem;
+}
+
+/* ---------- Layout ---------- */
+main{flex:1;width:100%;max-width:1280px;margin:0 auto;padding:26px 22px 60px}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:11px 20px;border-radius:12px;font-weight:700;font-size:.88rem;
+  transition:.2s;white-space:nowrap;border:1px solid transparent;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--cyan),#3b82f6);
+  color:#03121a;box-shadow:0 12px 28px -14px var(--cyan);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 32px -12px var(--cyan)}
+.btn-ghost{background:var(--panel);border-color:var(--stroke);color:#d5deef}
+.btn-ghost:hover{background:var(--panel-2);border-color:rgba(255,255,255,.24)}
+.btn-danger{background:rgba(251,113,133,.14);border-color:rgba(251,113,133,.45);color:#ffb3bd}
+.btn-danger:hover{background:rgba(251,113,133,.26)}
+.btn-sm{padding:8px 14px;font-size:.8rem;border-radius:10px}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none!important}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;text-align:center;
+  padding:56px 24px 34px;margin-bottom:34px;
+  border-radius:26px;overflow:hidden;
+  background:
+    radial-gradient(600px 260px at 20% 0%, rgba(34,211,238,.15), transparent 70%),
+    radial-gradient(600px 260px at 80% 10%, rgba(168,85,247,.15), transparent 70%),
+    rgba(255,255,255,.035);
+  border:1px solid var(--stroke);
+  box-shadow:var(--shadow);
+}
+.hero-badge{
+  display:inline-block;padding:6px 16px;border-radius:999px;font-size:.74rem;
+  font-weight:700;letter-spacing:1.1px;text-transform:uppercase;
+  color:#9be7f5;background:rgba(34,211,238,.12);
+  border:1px solid rgba(34,211,238,.35);margin-bottom:18px;
+}
+.hero h1{
+  font-size:clamp(1.75rem,4.6vw,3.1rem);
+  line-height:1.15;letter-spacing:-.5px;font-weight:800;margin-bottom:14px;
+}
+.grad{
+  background:linear-gradient(90deg,var(--cyan),var(--violet),var(--amber));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-sub{
+  max-width:660px;margin:0 auto 26px;color:#b6c3da;
+  font-size:clamp(.9rem,2.2vw,1.02rem);
+}
+.hero-search{
+  display:flex;gap:10px;max-width:620px;margin:0 auto 30px;
+}
+.hero-search input{
+  flex:1;padding:14px 20px;border-radius:14px;
+  background:rgba(6,12,24,.65);border:1px solid var(--stroke);
+  outline:none;font-size:.92rem;transition:.25s;
+}
+.hero-search input::placeholder{color:#7c8aa5}
+.hero-search input:focus{border-color:rgba(34,211,238,.7);box-shadow:0 0 0 4px rgba(34,211,238,.12)}
+.stats{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+  gap:14px;max-width:760px;margin:0 auto;
+}
+.stat{
+  padding:16px 10px;border-radius:16px;
+  background:rgba(255,255,255,.045);border:1px solid var(--stroke);
+}
+.stat b{
+  display:block;font-size:1.5rem;
+  background:linear-gradient(135deg,var(--cyan),var(--violet));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.stat span{font-size:.74rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+
+/* ---------- Power strip animation ---------- */
+.power-strip{
+  position:relative;margin-top:30px;border-radius:18px;overflow:hidden;
+  border:1px solid var(--stroke);
+  background:linear-gradient(180deg, rgba(10,20,40,.55), rgba(5,8,15,.85));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05), 0 20px 50px -30px rgba(34,211,238,.5);
+}
+.power-strip svg{display:block;width:100%;height:auto}
+
+@keyframes flowDash{ to{ stroke-dashoffset:-48; } }
+.wire-live{
+  stroke-dasharray:7 15;
+  animation:flowDash 1.15s linear infinite;
+}
+@keyframes spinTurbine{ to{ transform:rotate(360deg); } }
+.turbine{
+  transform-box:fill-box;
+  transform-origin:center;
+  animation:spinTurbine 1.6s linear infinite;
+}
+@keyframes waterFall{ to{ stroke-dashoffset:-36; } }
+.waterfall{
+  stroke-dasharray:5 9;
+  animation:waterFall .85s linear infinite;
+}
+@keyframes bulbPulse{
+  0%,100%{ opacity:.75; transform:scale(1); }
+  50%    { opacity:1;   transform:scale(1.09); }
+}
+.bulb-glow{
+  transform-box:fill-box;
+  transform-origin:center;
+  animation:bulbPulse 2.1s ease-in-out infinite;
+}
+@keyframes winGlow{
+  0%,100%{ opacity:.5; }
+  50%    { opacity:.95; }
+}
+.window-light{ animation:winGlow 2.6s ease-in-out infinite; }
+@keyframes bulbBob{
+  0%,100%{ transform:translateY(0); }
+  50%    { transform:translateY(-2.5px); }
+}
+.bulb{
+  transform-box:fill-box;
+  transform-origin:center;
+  animation:bulbBob 2.6s ease-in-out infinite;
+}
+@keyframes waveMove{ to{ transform:translateX(-40px); } }
+.wave-line{ animation:waveMove 4s linear infinite; }
+@keyframes twinkle{
+  0%,100%{ opacity:.15; }
+  50%    { opacity:.75; }
+}
+.star{ animation:twinkle 3.5s ease-in-out infinite; }
+
+/* ---------- Sections ---------- */
+.section{margin-bottom:52px}
+.section-head{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:14px;flex-wrap:wrap;margin-bottom:18px;
+}
+.section-head h2{
+  font-size:clamp(1.15rem,2.6vw,1.5rem);font-weight:800;letter-spacing:-.3px;
+  display:flex;align-items:center;gap:10px;
+}
+.section-head h2::before{
+  content:"";width:5px;height:22px;border-radius:6px;
+  background:linear-gradient(180deg,var(--cyan),var(--violet));
+}
+.count{
+  font-size:.78rem;color:var(--muted);font-weight:600;
+  background:var(--panel);padding:5px 12px;border-radius:999px;border:1px solid var(--stroke);
+}
+
+/* ---------- Chips ---------- */
+.chips{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:22px}
+.chip{
+  padding:8px 16px;border-radius:999px;font-size:.82rem;font-weight:600;
+  background:var(--panel);border:1px solid var(--stroke);color:#b9c6dd;transition:.2s;
+}
+.chip:hover{background:var(--panel-2);color:#fff}
+.chip.active{
+  background:linear-gradient(135deg,var(--cyan),#3b82f6);
+  color:#03121a;border-color:transparent;box-shadow:0 8px 22px -12px var(--cyan);
+}
+
+/* ---------- Material grid ---------- */
+.grid{
+  display:grid;gap:20px;
+  grid-template-columns:repeat(auto-fill,minmax(262px,1fr));
+}
+.card{
+  position:relative;display:flex;flex-direction:column;
+  border-radius:var(--radius);overflow:hidden;cursor:pointer;
+  background:linear-gradient(180deg, rgba(255,255,255,.075), rgba(255,255,255,.028));
+  border:1px solid var(--stroke);
+  transition:transform .28s cubic-bezier(.2,.8,.3,1), box-shadow .28s, border-color .28s;
+  box-shadow:0 12px 34px -22px rgba(0,0,0,.9);
+}
+.card:hover{
+  transform:translateY(-6px);
+  border-color:rgba(34,211,238,.45);
+  box-shadow:0 26px 48px -22px rgba(34,211,238,.42);
+}
+.card-img{position:relative;aspect-ratio:16/10;overflow:hidden;background:#0a1120}
+.card-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .card-img img{transform:scale(1.07)}
+.badge{
+  position:absolute;top:10px;left:10px;padding:4px 11px;border-radius:999px;
+  font-size:.66rem;font-weight:800;letter-spacing:.8px;text-transform:uppercase;
+  backdrop-filter:blur(8px);
+}
+.badge-dip{background:rgba(34,211,238,.9);color:#03121a}
+.badge-comp{background:rgba(168,85,247,.9);color:#fff}
+.badge-type{
+  position:absolute;top:10px;right:10px;padding:4px 11px;border-radius:999px;
+  font-size:.66rem;font-weight:800;letter-spacing:.6px;text-transform:uppercase;
+  background:rgba(6,12,24,.78);color:#c9d6ea;border:1px solid rgba(255,255,255,.2);
+  backdrop-filter:blur(8px);
+}
+.card-body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card-body h3{
+  font-size:.98rem;font-weight:700;line-height:1.35;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.card-sec{font-size:.78rem;color:var(--muted);font-weight:600}
+.card-actions{display:flex;gap:8px;margin-top:auto;padding-top:8px;flex-wrap:wrap}
+.card-actions .btn{flex:1;min-width:110px}
+
+.empty{
+  grid-column:1/-1;text-align:center;padding:60px 20px;
+  color:var(--muted);font-size:.95rem;
+  border:1px dashed var(--stroke);border-radius:var(--radius);background:rgba(255,255,255,.02);
+}
+.empty a{color:var(--cyan);font-weight:700}
+
+/* ---------- Notice / demo banner ---------- */
+.notice{
+  display:flex;gap:12px;align-items:flex-start;
+  padding:14px 18px;border-radius:14px;margin-bottom:24px;font-size:.85rem;
+  background:rgba(251,191,36,.09);border:1px solid rgba(251,191,36,.38);color:#ffe4a3;
+}
+.notice b{color:var(--amber)}
+.notice code{
+  background:rgba(0,0,0,.35);padding:1px 6px;border-radius:5px;
+  font-family:Consolas,Monaco,monospace;font-size:.82em;color:#ffe9b8;
+}
+
+/* ---------- About page ---------- */
+.about-hero{padding:44px 24px;border-radius:26px;background:rgba(255,255,255,.04);border:1px solid var(--stroke);margin-bottom:26px}
+.about-hero h1{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:800;margin-bottom:12px}
+.about-hero p{color:#b6c3da;max-width:760px}
+.about-grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-bottom:32px}
+.about-card{
+  padding:22px;border-radius:var(--radius);
+  background:linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.025));
+  border:1px solid var(--stroke);
+}
+.about-card .ico{font-size:1.6rem;margin-bottom:10px;display:block}
+.about-card h3{font-size:1rem;margin-bottom:8px;font-weight:800}
+.about-card p{font-size:.87rem;color:#aebbd2}
+.prose{max-width:840px}
+.prose p{margin-bottom:14px;color:#b6c3da;font-size:.94rem}
+.prose h2{font-size:1.25rem;margin:26px 0 12px;font-weight:800}
+.prose ul{margin:0 0 16px 20px;color:#b6c3da;font-size:.92rem}
+.prose li{margin-bottom:7px}
+.prose b{color:#fff}
+
+/* ============================================================
+   ADMIN LOGIN PAGE — transparent wallpaper background
+   ============================================================ */
+.login-page{
+  position:relative;
+  display:grid;place-items:center;
+  min-height:min(82vh, 820px);
+  padding:46px 18px;
+  border-radius:26px;
+  overflow:hidden;
+  border:1px solid var(--stroke);
+  box-shadow:var(--shadow);
+  background:url("https://ik.imagekit.io/iaugpw6m9/29926.jpg?updatedAt=1796653691409") center/cover no-repeat;
+}
+.login-page::before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(620px 320px at 18% 8%, rgba(34,211,238,.22), transparent 70%),
+    radial-gradient(620px 320px at 82% 92%, rgba(168,85,247,.22), transparent 70%),
+    linear-gradient(180deg, rgba(5,8,15,.48), rgba(5,8,15,.84));
+  backdrop-filter:blur(1px);
+  -webkit-backdrop-filter:blur(1px);
+}
+.login-card{
+  position:relative;z-index:1;
+  width:100%;max-width:430px;
+  padding:34px 30px 26px;
+  border-radius:22px;
+  background:linear-gradient(180deg, rgba(12,20,38,.72), rgba(8,13,25,.88));
+  border:1px solid rgba(255,255,255,.16);
+  backdrop-filter:blur(16px) saturate(150%);
+  -webkit-backdrop-filter:blur(16px) saturate(150%);
+  box-shadow:0 34px 80px -30px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.09);
+  animation:cardIn .5s cubic-bezier(.2,.8,.3,1) both;
+}
+@keyframes cardIn{
+  from{ opacity:0; transform:translateY(20px) scale(.98); }
+  to{ opacity:1; transform:none; }
+}
+.login-badge{
+  display:inline-block;padding:5px 14px;border-radius:999px;
+  font-size:.7rem;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;
+  color:#9be7f5;background:rgba(34,211,238,.13);
+  border:1px solid rgba(34,211,238,.4);margin-bottom:14px;
+}
+.login-card h2{font-size:1.5rem;font-weight:800;margin-bottom:6px}
+.login-card .sub{color:var(--muted);font-size:.86rem;margin-bottom:22px}
+.login-warn{
+  display:flex;gap:9px;align-items:flex-start;
+  padding:11px 14px;border-radius:12px;margin-bottom:18px;
+  font-size:.79rem;line-height:1.55;
+  background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.42);color:#ffe4a3;
+}
+.login-warn code{
+  background:rgba(0,0,0,.35);padding:1px 5px;border-radius:4px;
+  font-family:Consolas,Monaco,monospace;font-size:.85em;
+}
+.login-help{
+  margin-top:18px;padding:12px 14px;border-radius:12px;
+  font-size:.76rem;line-height:1.65;color:#93a1bb;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+}
+.login-help b{color:#cdd9ee}
+.login-card .back{
+  display:block;text-align:center;margin-top:16px;
+  font-size:.83rem;color:var(--muted);transition:.2s;
+}
+.login-card .back:hover{color:var(--cyan)}
+
+/* ---------- Forms / Admin ---------- */
+.panel{
+  max-width:480px;margin:40px auto;
+  padding:34px 30px;border-radius:24px;
+  background:linear-gradient(180deg, rgba(255,255,255,.085), rgba(255,255,255,.03));
+  border:1px solid var(--stroke);box-shadow:var(--shadow);
+}
+.panel h2{font-size:1.4rem;font-weight:800;margin-bottom:6px;text-align:center}
+.panel .sub{text-align:center;color:var(--muted);font-size:.85rem;margin-bottom:24px}
+.field{display:block;margin-bottom:16px}
+.field span{
+  display:block;font-size:.78rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:.9px;color:var(--muted);margin-bottom:7px;
+}
+.field input,.field select{
+  width:100%;padding:12px 15px;border-radius:12px;
+  background:rgba(6,12,24,.6);border:1px solid var(--stroke);
+  outline:none;font-size:.9rem;transition:.22s;
+}
+.field input:focus,.field select:focus{
+  border-color:rgba(34,211,238,.7);box-shadow:0 0 0 4px rgba(34,211,238,.12);
+}
+.field select option{background:#0a1120;color:#e8eefc}
+.panel .btn{width:100%;margin-top:6px}
+.panel .back{display:block;text-align:center;margin-top:16px;font-size:.83rem;color:var(--muted)}
+.panel .back:hover{color:var(--cyan)}
+
+.admin-form{
+  padding:26px;border-radius:var(--radius);margin-bottom:34px;
+  background:linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.025));
+  border:1px solid var(--stroke);
+}
+.admin-form h3{font-size:1.05rem;font-weight:800;margin-bottom:18px}
+.form-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.form-grid .full{grid-column:1/-1}
+.form-actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.form-actions .btn{flex:0 0 auto;min-width:150px}
+
+.table-wrap{overflow-x:auto;border-radius:14px;border:1px solid var(--stroke)}
+table{width:100%;border-collapse:collapse;font-size:.85rem;min-width:660px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid rgba(255,255,255,.07)}
+th{background:rgba(255,255,255,.05);font-size:.72rem;text-transform:uppercase;letter-spacing:.9px;color:var(--muted)}
+tbody tr:hover{background:rgba(255,255,255,.035)}
+td{color:#c8d4e8}
+.td-actions{display:flex;gap:7px;white-space:nowrap}
+
+/* ---------- Detail page ---------- */
+.detail{
+  display:grid;gap:28px;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);
+  padding:26px;border-radius:24px;
+  background:linear-gradient(180deg, rgba(255,255,255,.075), rgba(255,255,255,.028));
+  border:1px solid var(--stroke);box-shadow:var(--shadow);
+}
+.detail-img{border-radius:16px;overflow:hidden;border:1px solid var(--stroke);background:#0a1120}
+.detail-img img{width:100%;height:100%;object-fit:cover;aspect-ratio:16/10}
+.detail h1{font-size:clamp(1.25rem,3vw,1.75rem);font-weight:800;line-height:1.25;margin-bottom:14px}
+.detail-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.pill{
+  padding:5px 13px;border-radius:999px;font-size:.74rem;font-weight:700;
+  background:var(--panel);border:1px solid var(--stroke);color:#b9c6dd;
+}
+.pill.cyan{background:rgba(34,211,238,.14);border-color:rgba(34,211,238,.4);color:#9be7f5}
+.pill.violet{background:rgba(168,85,247,.14);border-color:rgba(168,85,247,.4);color:#d3b4ff}
+.detail .btn{width:100%;margin-top:6px}
+.detail-note{font-size:.78rem;color:var(--muted);margin-top:14px;line-height:1.6}
+
+/* ---------- Footer ---------- */
+.footer{
+  border-top:1px solid var(--stroke);
+  background:rgba(4,7,14,.82);
+  backdrop-filter:blur(14px);
+  padding:44px 22px 22px;
+}
+.footer-grid{
+  max-width:1280px;margin:0 auto 30px;
+  display:grid;gap:30px;grid-template-columns:1.4fr 1fr 1fr;
+}
+.f-col h4{
+  font-size:.78rem;text-transform:uppercase;letter-spacing:1.4px;
+  color:var(--cyan);margin-bottom:14px;font-weight:800;
+}
+.f-col p{font-size:.85rem;color:#96a3bd;max-width:320px;margin-top:12px}
+.f-col a,.f-col span{display:block;font-size:.87rem;color:#b3c0d6;padding:5px 0;transition:.2s}
+.f-col a:hover{color:var(--cyan);transform:translateX(4px)}
+.footer-bottom{
+  max-width:1280px;margin:0 auto;padding-top:22px;
+  border-top:1px solid rgba(255,255,255,.07);
+  display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;
+}
+.credit{
+  font-size:.92rem;font-weight:800;letter-spacing:2.2px;
+  font-family:"Courier New",monospace;min-height:1.4em;
+}
+.credit .cursor{
+  display:inline-block;width:9px;height:1.05em;margin-left:2px;
+  background:var(--cyan);vertical-align:-2px;
+  animation:blink 1s steps(2,start) infinite;
+  box-shadow:0 0 12px var(--cyan);
+}
+@keyframes blink{to{visibility:hidden}}
+.copy-line{font-size:.78rem;color:#7c8aa5;letter-spacing:.5px}
+.copy-trigger{
+  color:#8ea2c4;cursor:pointer;font-weight:800;transition:.25s;
+  padding:1px 3px;border-radius:4px;
+}
+.copy-trigger:hover{
+  color:var(--cyan);text-shadow:0 0 14px var(--cyan);background:rgba(34,211,238,.12);
+}
+
+/* ---------- Toast ---------- */
+.toast{
+  position:fixed;bottom:24px;right:24px;z-index:200;
+  padding:14px 22px;border-radius:14px;font-size:.87rem;font-weight:600;
+  background:rgba(12,20,36,.97);border:1px solid var(--stroke);
+  box-shadow:0 20px 46px -18px rgba(0,0,0,.9);
+  opacity:0;transform:translateY(20px);pointer-events:none;transition:.3s;
+  max-width:340px;
+}
+.toast.show{opacity:1;transform:translateY(0)}
+.toast.success{border-color:rgba(52,211,153,.6);color:#9ff5d4}
+.toast.error{border-color:rgba(251,113,133,.6);color:#ffb3bd}
+
+/* ---------- Responsive ---------- */
+@media (max-width:980px){
+  .menu-btn{display:grid}
+  .nav{
+    display:none;position:absolute;top:100%;left:0;right:0;
+    flex-direction:column;align-items:stretch;gap:2px;
+    padding:10px;background:rgba(6,10,20,.98);
+    border-bottom:1px solid var(--stroke);
+    backdrop-filter:blur(16px);margin-left:0;
+  }
+  .nav.open{display:flex}
+  .nav a{padding:12px 16px;border-radius:10px}
+  .search-wrap input{max-width:none}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .detail{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  main{padding:18px 14px 46px}
+  .topbar{padding:10px 14px;gap:10px}
+  .brand-text{font-size:.94rem}
+  .brand-mark{width:34px;height:34px;font-size:17px}
+  .hero{padding:38px 16px 22px;border-radius:20px}
+  .hero-search{flex-direction:column}
+  .hero-search .btn{width:100%}
+  .grid{grid-template-columns:1fr 1fr;gap:12px}
+  .card-body{padding:12px;gap:6px}
+  .card-body h3{font-size:.85rem}
+  .card-sec{font-size:.72rem}
+  .card-actions .btn{min-width:0;font-size:.74rem;padding:8px 10px}
+  .footer-grid{grid-template-columns:1fr;gap:24px}
+  .toast{left:14px;right:14px;bottom:14px;max-width:none}
+  .panel{padding:26px 20px;margin:20px auto}
+  .stat b{font-size:1.25rem}
+  .login-card{padding:28px 22px 22px}
+  .login-page{padding:30px 12px;border-radius:20px;min-height:auto}
+}
+@media (max-width:400px){
+  .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+<div class="bg-layer"></div>
+
+<!-- ============================ HEADER ============================ -->
+<header class="topbar">
+  <a class="brand" href="#/home" aria-label="PolyTech Baramulla Home">
+    <span class="brand-mark">⚡</span>
+    <span class="brand-text">Poly<span class="deg">°</span>Tech<span class="deg">°</span>
+      <em>Baramulla</em>
+    </span>
+  </a>
+
+  <nav class="nav" id="nav">
+    <a href="#/home" data-route="home">Home</a>
+    <a href="#/diploma" data-route="diploma">Diploma</a>
+    <a href="#/competitive" data-route="competitive">Competitive</a>
+    <a href="#/all" data-route="all">All Materials</a>
+    <a href="#/about" data-route="about">About Us</a>
+  </nav>
+
+  <div class="search-wrap">
+    <input id="searchInput" type="search" placeholder="🔍 Search notes, PYQs, books…" aria-label="Search materials" />
+  </div>
+
+  <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+</header>
+
+<!-- ============================ MAIN ============================ -->
+<main id="app">
+  <div class="empty">Loading Poly°Tech° Baramulla…</div>
+</main>
+
+<!-- ============================ FOOTER ============================ -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="f-col">
+      <div class="brand">
+        <span class="brand-mark">⚡</span>
+        <span class="brand-text">Poly<span class="deg">°</span>Tech<span class="deg">°</span>
+          <em>Baramulla</em>
+        </span>
+      </div>
+      <p>Free, organised and exam-ready study material for Electrical Engineering Diploma students of Baramulla &amp; beyond. Built by a student, for students.</p>
+    </div>
+
+    <div class="f-col">
+      <h4>Quick Links</h4>
+      <a href="#/diploma">Diploma Materials</a>
+      <a href="#/competitive">Competitive Exams</a>
+      <a href="#/all">All Materials</a>
+      <a href="#/about">About Us</a>
+    </div>
+
+    <div class="f-col">
+      <h4>Exam Coverage</h4>
+      <span>RRB JE</span>
+      <span>SSC JE</span>
+      <span>NHPC JE</span>
+      <span>JKSSB JE</span>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p class="credit" id="creditWrap"><span id="creditText"></span></p>
+    <p class="copy-line">
+      © <span class="copy-trigger" id="adminTrigger" data-action="admin-gate" title="Admin access">2026</span>
+      Poly°Tech° Baramulla — All Rights Reserved.
+    </p>
+  </div>
+</footer>
+
+<!-- ============================================================
+     FIREBASE + APP LOGIC
+     ============================================================ -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+  getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged,
+  setPersistence, browserLocalPersistence, sendPasswordResetEmail
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {
+  getFirestore, collection, getDocs, addDoc, updateDoc, deleteDoc,
+  doc, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* ============================================================
+   1)  🔧 FIREBASE CONFIG — PASTE YOUR OWN VALUES HERE
+   ============================================================ */
+const firebaseConfig = {
+  apiKey: "AIzaSyA02qP4xkb1AjsXLr2fnVjNdsH7KdA-ufU",
+  authDomain: "botx-study.firebaseapp.com",
+  projectId: "botx-study",
+  storageBucket: "botx-study.firebasestorage.app",
+  messagingSenderId: "1098595430123",
+  appId: "1:1098595430123:web:bfb6ea59b04d3de87cd8ae",
+  measurementId: "G-EWZFKV8QRE"
+};
+
+/* ============================================================
+   2)  🔐 ADMIN WHITELIST
+   Leave EMPTY []  →  ANY Firebase Authentication user can log in.
+   Add emails       →  Only those emails can log in.
+   ============================================================ */
+const ADMIN_EMAILS = [
+  // "er.ghost@polytechbaramulla.com",
+  // "admin@polytechbaramulla.com"
+];
+
+/* ============================================================
+   3)  BOOTSTRAP FIREBASE (graceful demo fallback)
+   ============================================================ */
+let auth = null, db = null, firebaseReady = false;
+
+try {
+  const configured =
+    firebaseConfig.apiKey &&
+    !firebaseConfig.apiKey.startsWith("PASTE") &&
+    firebaseConfig.projectId &&
+    !firebaseConfig.projectId.startsWith("PASTE");
+
+  if (configured) {
+    const app = initializeApp(firebaseConfig);
+    auth = getAuth(app);
+    db   = getFirestore(app);
+    firebaseReady = true;
+    console.log("✅ Firebase connected:", firebaseConfig.projectId);
+  } else {
+    console.warn("⚠️ Firebase config not set — running in demo mode.");
+  }
+} catch (err) {
+  console.error("Firebase init failed:", err);
+}
+
+/* ============================================================
+   4)  STATE
+   ============================================================ */
+const state = {
+  materials: [],
+  route: "home",
+  search: "",
+  typeFilter: "all",
+  user: null,
+  isAdmin: false,
+  loading: true,
+  editingId: null
+};
+
+const FALLBACK_IMG =
+  "data:image/svg+xml;charset=UTF-8," +
+  encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400">
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#0e7490"/>
+          <stop offset="0.5" stop-color="#4f46e5"/>
+          <stop offset="1" stop-color="#7c3aed"/>
+        </linearGradient>
+      </defs>
+      <rect width="640" height="400" fill="url(#g)"/>
+      <text x="50%" y="52%" font-family="Segoe UI,Arial" font-size="86" font-weight="bold"
+            text-anchor="middle" dominant-baseline="middle" fill="rgba(255,255,255,0.82)">P°T°</text>
+    </svg>`
+  ).replace(/'/g, "%27");
+
+const DEMO_DATA = [
+  { id:"d1", title:"Electrical Machines — 3rd Semester Complete Notes", category:"diploma", section:"Diploma 3rd Sem EE", type:"Notes", imageUrl:"", downloadUrl:"#" },
+  { id:"d2", title:"Basic Electrical Engineering — 1st Sem PYQ 2024", category:"diploma", section:"Diploma 1st Sem", type:"PYQ", imageUrl:"", downloadUrl:"#" },
+  { id:"d3", title:"Power Systems — Model Paper with Solutions", category:"diploma", section:"Diploma 5th Sem EE", type:"Model Paper", imageUrl:"", downloadUrl:"#" },
+  { id:"d4", title:"RRB JE Electrical — Previous Year Papers (2019–2024)", category:"competitive", section:"RRB JE", type:"PYQ", imageUrl:"", downloadUrl:"#" },
+  { id:"d5", title:"SSC JE Electrical — Full Notes Bundle", category:"competitive", section:"SSC JE", type:"Notes", imageUrl:"", downloadUrl:"#" },
+  { id:"d6", title:"JKSSB JE Electrical — Solved Question Papers", category:"competitive", section:"JKSSB JE", type:"PYQ", imageUrl:"", downloadUrl:"#" },
+  { id:"d7", title:"NHPC JE — Exam Guide & Reference Book", category:"competitive", section:"NHPC JE", type:"Books", imageUrl:"", downloadUrl:"#" }
+];
+
+/* ============================================================
+   5)  HELPERS
+   ============================================================ */
+const $ = (sel) => document.querySelector(sel);
+
+function escapeHtml(s = "") {
+  return String(s).replace(/[&<>"']/g, (c) => (
+    { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]
+  ));
+}
+const escapeAttr = escapeHtml;
+
+function toast(msg, type = "info") {
+  let t = document.getElementById("toast");
+  if (!t) {
+    t = document.createElement("div");
+    t.id = "toast";
+    t.className = "toast";
+    document.body.appendChild(t);
+  }
+  t.textContent = msg;
+  t.className = "toast show " + type;
+  clearTimeout(t._tm);
+  t._tm = setTimeout(() => { t.className = "toast"; }, 4200);
+}
+
+function parseHash() {
+  const raw = (location.hash || "").replace(/^#\/?/, "");
+  const parts = raw.split("/");
+  return { route: parts[0] || "home", id: parts[1] || null };
+}
+
+function prettyAuthError(code) {
+  const map = {
+    "auth/invalid-email":        "That email address is not valid.",
+    "auth/user-not-found":       "No account found with this email. Create it in Firebase Console → Authentication → Users.",
+    "auth/wrong-password":       "Incorrect password. Please try again.",
+    "auth/invalid-credential":   "Invalid email or password. Check your credentials.",
+    "auth/too-many-requests":    "Too many attempts. Try again in a few minutes.",
+    "auth/network-request-failed":"Network error. Check your internet connection.",
+    "auth/user-disabled":        "This account has been disabled by an admin.",
+    "auth/operation-not-allowed":"Email/Password sign-in is disabled. Enable it in Firebase Console → Authentication → Sign-in method.",
+    "auth/missing-password":     "Please enter your password.",
+    "auth/internal-error":       "Something went wrong on the server. Try again."
+  };
+  return map[code] || "Login failed. Please check your details and try again.";
+}
+
+function evaluateAdmin(user) {
+  if (!user) return false;
+  if (ADMIN_EMAILS.length === 0) return true; // open admin (any registered Firebase user)
+  return ADMIN_EMAILS
+    .map((e) => e.toLowerCase())
+    .includes((user.email || "").toLowerCase());
+}
+
+/* ============================================================
+   6)  FOOTER CREDIT — COLOURFUL TYPING ANIMATION
+   ============================================================ */
+const CREDIT_CHARS = [..."DEVELOPED BY ER.GHOST 👻"];
+const CREDIT_COLORS = ["#22d3ee","#a855f7","#fbbf24","#34d399","#fb7185","#60a5fa","#f472b6","#facc15"];
+
+function startCreditTyping() {
+  const el = document.getElementById("creditText");
+  if (!el) return;
+
+  let i = 0, dir = 1;
+
+  function paint() {
+    const shown = CREDIT_CHARS.slice(0, i);
+    let html = "";
+    shown.forEach((ch, idx) => {
+      const color = CREDIT_COLORS[idx % CREDIT_COLORS.length];
+      const safe = ch === " " ? "&nbsp;" : escapeHtml(ch);
+      html += `<span style="color:${color};text-shadow:0 0 10px ${color}55">${safe}</span>`;
+    });
+    el.innerHTML = html + '<span class="cursor"></span>';
+  }
+
+  function step() {
+    if (dir === 1) {
+      i++;
+      paint();
+      if (i >= CREDIT_CHARS.length) { dir = -1; return setTimeout(step, 2400); }
+      return setTimeout(step, 95);
+    } else {
+      i--;
+      paint();
+      if (i <= 0) { dir = 1; return setTimeout(step, 800); }
+      return setTimeout(step, 38);
+    }
+  }
+
+  paint();
+  setTimeout(step, 700);
+}
+
+/* ============================================================
+   7)  DATA LOADING
+   ============================================================ */
+async function loadMaterials() {
+  state.loading = true;
+  refreshGrid();
+
+  if (!firebaseReady) {
+    state.materials = [...DEMO_DATA];
+    state.loading = false;
+    render();
+    return;
+  }
+
+  try {
+    const snap = await getDocs(collection(db, "materials"));
+    state.materials = snap.docs
+      .map((d) => ({ id: d.id, ...d.data() }))
+      .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+  } catch (err) {
+    console.error("Firestore read error:", err);
+    toast("Could not load materials: " + err.message, "error");
+    state.materials = [];
+  }
+
+  state.loading = false;
+  render();
+}
+
+/* ============================================================
+   8)  FILTERING
+   ============================================================ */
+function getFiltered() {
+  const term = state.search.trim().toLowerCase();
+  const r = state.route;
+
+  return state.materials.filter((m) => {
+    let catOk = true;
+    if (r === "diploma") catOk = m.category === "diploma";
+    else if (r === "competitive") catOk = m.category === "competitive";
+
+    const typeOk =
+      state.typeFilter === "all" ||
+      (m.type || "").toLowerCase().includes(state.typeFilter);
+
+    const haystack = [m.title, m.section, m.type, m.category].join(" ").toLowerCase();
+    const termOk = !term || haystack.includes(term);
+
+    return catOk && typeOk && termOk;
+  });
+}
+
+/* ============================================================
+   9)  COMPONENTS
+   ============================================================ */
+function cardHTML(m) {
+  const isDip = m.category === "diploma";
+  const img = m.imageUrl || FALLBACK_IMG;
+  return `
+  <article class="card" data-action="open" data-id="${m.id}" tabindex="0">
+    <div class="card-img">
+      <img src="${escapeAttr(img)}" alt="${escapeAttr(m.title || "Material preview")}"
+           loading="lazy"
+           onerror="this.onerror=null;this.src='${FALLBACK_IMG}'">
+      <span class="badge ${isDip ? "badge-dip" : "badge-comp"}">${isDip ? "Diploma" : "Competitive"}</span>
+      <span class="badge-type">${escapeHtml(m.type || "Material")}</span>
+    </div>
+    <div class="card-body">
+      <h3>${escapeHtml(m.title || "Untitled Material")}</h3>
+      <p class="card-sec">${escapeHtml(m.section || "General")}</p>
+      <div class="card-actions">
+        <a class="btn btn-primary btn-sm"
+           href="${escapeAttr(m.downloadUrl || "#")}"
+           target="_blank" rel="noopener noreferrer"
+           data-action="download">⬇ Download</a>
+        ${state.isAdmin
+          ? `<button class="btn btn-danger btn-sm" data-action="delete" data-id="${m.id}">Delete</button>`
+          : ""}
+      </div>
+    </div>
+  </article>`;
+}
+
+function chipsHTML() {
+  const chips = [
+    ["all", "All"],
+    ["notes", "Notes"],
+    ["pyq", "PYQ"],
+    ["model", "Model Papers"],
+    ["books", "Books"],
+    ["other", "Other"]
+  ];
+  return chips
+    .map(
+      ([v, l]) =>
+        `<button class="chip ${state.typeFilter === v ? "active" : ""}"
+                 data-action="filter" data-filter="${v}">${l}</button>`
+    )
+    .join("");
+}
+
+function materialsBlock(title, subtitle) {
+  return `
+  <section class="section">
+    <div class="section-head">
+      <h2>${escapeHtml(title)}</h2>
+      <span class="count" id="resultCount">—</span>
+    </div>
+    ${subtitle ? `<p style="color:var(--muted);font-size:.88rem;margin:-8px 0 18px">${escapeHtml(subtitle)}</p>` : ""}
+    <div class="chips" id="chips">${chipsHTML()}</div>
+    <div class="grid" id="grid"></div>
+  </section>`;
+}
+
+function demoNotice() {
+  if (firebaseReady) return "";
+  return `
+  <div class="notice">
+    <span>⚠️</span>
+    <div><b>Demo Mode</b> — Firebase is not configured yet. Materials shown below are samples.
+    Paste your Firebase config into <code>firebaseConfig</code> to enable login &amp; live storage.</div>
+  </div>`;
+}
+
+/* ============================================================
+   10)  POWER STRIP — HYDRO → WIRES → HOUSE → BULB
+   ============================================================ */
+function powerStripSVG() {
+  return `
+  <div class="power-strip" aria-hidden="true">
+  <svg viewBox="0 0 1200 280" preserveAspectRatio="xMidYMid meet" role="img"
+       aria-label="Hydropower plant generating electricity that flows through power lines into a home and lights a bulb">
+    <defs>
+      <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#0b1730"/>
+        <stop offset="1" stop-color="#05080f"/>
+      </linearGradient>
+      <linearGradient id="waterG" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#22d3ee" stop-opacity=".85"/>
+        <stop offset="1" stop-color="#0e7490" stop-opacity=".55"/>
+      </linearGradient>
+      <linearGradient id="mtnG" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#16274d"/>
+        <stop offset="1" stop-color="#0a1124"/>
+      </linearGradient>
+      <linearGradient id="damG" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#2a3a5e"/>
+        <stop offset=".5" stop-color="#3f5a8a"/>
+        <stop offset="1" stop-color="#22314f"/>
+      </linearGradient>
+      <linearGradient id="houseG" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#1e2c4a"/>
+        <stop offset="1" stop-color="#101a30"/>
+      </linearGradient>
+      <radialGradient id="glowG">
+        <stop offset="0" stop-color="#fde68a" stop-opacity="1"/>
+        <stop offset=".35" stop-color="#fbbf24" stop-opacity=".55"/>
+        <stop offset="1" stop-color="#fbbf24" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="winG">
+        <stop offset="0" stop-color="#fde68a" stop-opacity=".95"/>
+        <stop offset="1" stop-color="#f59e0b" stop-opacity=".35"/>
+      </radialGradient>
+      <filter id="glowF" x="-80%" y="-80%" width="260%" height="260%">
+        <feGaussianBlur stdDeviation="3.2" result="b"/>
+        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <path id="wirePath" fill="none"
+            d="M 286 188 Q 315 145 348 112 Q 438 145 528 112 Q 618 145 708 112 Q 798 145 888 112 Q 958 142 1032 158"/>
+    </defs>
+
+    <!-- SKY -->
+    <rect width="1200" height="280" fill="url(#skyG)"/>
+
+    <!-- STARS -->
+    <g fill="#cfe6ff">
+      <circle class="star" cx="90"  cy="40"  r="1.5" style="animation-delay:0s"/>
+      <circle class="star" cx="190" cy="62"  r="1.2" style="animation-delay:.9s"/>
+      <circle class="star" cx="300" cy="30"  r="1.4" style="animation-delay:1.8s"/>
+      <circle class="star" cx="430" cy="48"  r="1.2" style="animation-delay:.4s"/>
+      <circle class="star" cx="600" cy="26"  r="1.5" style="animation-delay:2.2s"/>
+      <circle class="star" cx="760" cy="44"  r="1.2" style="animation-delay:1.2s"/>
+      <circle class="star" cx="1180" cy="34" r="1.4" style="animation-delay:.6s"/>
+    </g>
+    <circle cx="1090" cy="52" r="20" fill="#dbeafe" opacity=".08"/>
+    <circle cx="1090" cy="52" r="12" fill="#e0eaff" opacity=".28"/>
+
+    <!-- MOUNTAINS -->
+    <path d="M -20 240 L 90 108 L 200 240 Z" fill="url(#mtnG)"/>
+    <path d="M 70 240 L 190 74 L 310 240 Z" fill="url(#mtnG)" opacity=".72"/>
+
+    <!-- RESERVOIR -->
+    <path d="M 0 196 Q 50 188 100 196 T 200 196 L 200 240 L 0 240 Z"
+          fill="url(#waterG)" opacity=".55"/>
+    <path class="wave-line" d="M -40 202 Q 0 196 40 202 T 120 202 T 200 202 T 280 202"
+          fill="none" stroke="#67e8f9" stroke-width="1.6" opacity=".55"/>
+
+    <!-- DAM -->
+    <rect x="182" y="134" width="36" height="10" rx="3" fill="#3f5a8a"/>
+    <rect x="186" y="140" width="28" height="100" rx="3"
+          fill="url(#damG)" stroke="#4a6798" stroke-width="1"/>
+
+    <!-- WATERFALL (penstock) -->
+    <g stroke="#67e8f9" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".9">
+      <line class="waterfall" x1="218" y1="150" x2="218" y2="206" style="animation-delay:0s"/>
+      <line class="waterfall" x1="224" y1="150" x2="224" y2="206" style="animation-delay:.25s"/>
+      <line class="waterfall" x1="230" y1="150" x2="230" y2="206" style="animation-delay:.5s"/>
+    </g>
+
+    <!-- TURBINE HOUSE -->
+    <rect x="236" y="204" width="50" height="36" rx="4"
+          fill="#16233d" stroke="#334b74" stroke-width="1"/>
+    <circle cx="261" cy="222" r="13" fill="#0b1425" stroke="#3b5a8c" stroke-width="1.4"/>
+    <g class="turbine" filter="url(#glowF)">
+      <g fill="#67e8f9" opacity=".92">
+        <rect x="259" y="211" width="4" height="11" rx="2"/>
+        <rect x="259" y="222" width="4" height="11" rx="2"/>
+        <rect x="250" y="220" width="11" height="4" rx="2"/>
+        <rect x="261" y="220" width="11" height="4" rx="2"/>
+      </g>
+      <circle cx="261" cy="222" r="2.6" fill="#e0fbff"/>
+    </g>
+
+    <!-- GROUND -->
+    <rect x="0" y="240" width="1200" height="40" fill="#070c16"/>
+    <path d="M 0 240 H 1200" stroke="#16233d" stroke-width="2"/>
+
+    <!-- POLES -->
+    <g stroke="#3b5478" stroke-width="3" fill="none">
+      <line x1="348" y1="112" x2="348" y2="240"/>
+      <line x1="528" y1="112" x2="528" y2="240"/>
+      <line x1="708" y1="112" x2="708" y2="240"/>
+      <line x1="888" y1="112" x2="888" y2="240"/>
+    </g>
+    <g stroke="#4b6a97" stroke-width="3" stroke-linecap="round">
+      <line x1="328" y1="118" x2="368" y2="118"/>
+      <line x1="508" y1="118" x2="548" y2="118"/>
+      <line x1="688" y1="118" x2="728" y2="118"/>
+      <line x1="868" y1="118" x2="908" y2="118"/>
+    </g>
+    <g fill="#67e8f9" opacity=".95">
+      <circle cx="331" cy="118" r="2.3"/><circle cx="365" cy="118" r="2.3"/>
+      <circle cx="511" cy="118" r="2.3"/><circle cx="545" cy="118" r="2.3"/>
+      <circle cx="691" cy="118" r="2.3"/><circle cx="725" cy="118" r="2.3"/>
+      <circle cx="871" cy="118" r="2.3"/><circle cx="905" cy="118" r="2.3"/>
+    </g>
+
+    <!-- WIRES -->
+    <use href="#wirePath" stroke="#22406b" stroke-width="3" fill="none"/>
+    <use href="#wirePath" class="wire-live" stroke="#7dd3fc" stroke-width="2"
+         fill="none" filter="url(#glowF)"/>
+
+    <!-- ELECTRONS -->
+    <g fill="#fde68a" filter="url(#glowF)">
+      <circle r="3.2"><animateMotion dur="3.4s" repeatCount="indefinite" begin="0s"><mpath href="#wirePath" xlink:href="#wirePath"/></animateMotion></circle>
+      <circle r="3.2"><animateMotion dur="3.4s" repeatCount="indefinite" begin="0.68s"><mpath href="#wirePath" xlink:href="#wirePath"/></animateMotion></circle>
+      <circle r="3.2"><animateMotion dur="3.4s" repeatCount="indefinite" begin="1.36s"><mpath href="#wirePath" xlink:href="#wirePath"/></animateMotion></circle>
+      <circle r="3.2"><animateMotion dur="3.4s" repeatCount="indefinite" begin="2.04s"><mpath href="#wirePath" xlink:href="#wirePath"/></animateMotion></circle>
+      <circle r="3.2"><animateMotion dur="3.4s" repeatCount="indefinite" begin="2.72s"><mpath href="#wirePath" xlink:href="#wirePath"/></animateMotion></circle>
+    </g>
+
+    <!-- HOUSE -->
+    <g>
+      <path d="M 1002 178 L 1092 116 L 1182 178 Z" fill="#22315a" stroke="#3b5480" stroke-width="1.5"/>
+      <rect x="1020" y="178" width="144" height="62" rx="3"
+            fill="url(#houseG)" stroke="#2c3f66" stroke-width="1.5"/>
+      <rect x="1078" y="204" width="26" height="36" rx="2"
+            fill="#0d1729" stroke="#3b5480" stroke-width="1.2"/>
+      <circle cx="1098" cy="222" r="1.6" fill="#fbbf24"/>
+      <rect class="window-light" x="1036" y="192" width="24" height="20" rx="2" fill="url(#winG)"/>
+      <rect class="window-light" x="1124" y="192" width="24" height="20" rx="2"
+            fill="url(#winG)" style="animation-delay:1.3s"/>
+    </g>
+
+    <!-- HANGING BULB -->
+    <line x1="972" y1="143" x2="972" y2="176" stroke="#4b6a97" stroke-width="2"/>
+    <circle class="bulb-glow" cx="972" cy="192" r="42" fill="url(#glowG)"/>
+    <g class="bulb">
+      <circle cx="972" cy="192" r="12" fill="#fde68a" filter="url(#glowF)"/>
+      <circle cx="972" cy="192" r="7" fill="#fffbe8"/>
+      <rect x="967" y="176" width="10" height="6" rx="2" fill="#94a3b8"/>
+    </g>
+
+    <!-- SPARKS -->
+    <g fill="#fef3c7">
+      <circle class="star" cx="942" cy="170" r="1.8" style="animation-delay:.3s"/>
+      <circle class="star" cx="1002" cy="176" r="1.6" style="animation-delay:1.1s"/>
+      <circle class="star" cx="956" cy="214" r="1.5" style="animation-delay:1.9s"/>
+    </g>
+  </svg>
+  </div>`;
+}
+
+/* ============================================================
+   11)  VIEWS
+   ============================================================ */
+function viewHome() {
+  const total = state.materials.length;
+  const dip = state.materials.filter((m) => m.category === "diploma").length;
+  const comp = state.materials.filter((m) => m.category === "competitive").length;
+
+  return `
+  ${demoNotice()}
+  <section class="hero">
+    <span class="hero-badge">⚡ Baramulla's Student Resource Hub</span>
+    <h1>Everything you need to <span class="grad">crack it</span>.</h1>
+    <p class="hero-sub">
+      PYQs, notes, model papers &amp; books for Electrical Engineering Diploma semester exams —
+      plus competitive exam material for RRB JE, SSC JE, NHPC JE &amp; JKSSB JE. All free. All in one place.
+    </p>
+    <div class="hero-search">
+      <input id="heroSearch" type="search" placeholder="Search '3rd sem machines', 'RRB JE', 'SSC JE'…" aria-label="Search materials" />
+      <button class="btn btn-primary" data-action="scroll-grid">Search</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>${total}</b><span>Total Materials</span></div>
+      <div class="stat"><b>${dip}</b><span>Diploma</span></div>
+      <div class="stat"><b>${comp}</b><span>Competitive</span></div>
+      <div class="stat"><b>100%</b><span>Free Access</span></div>
+    </div>
+    ${powerStripSVG()}
+  </section>
+  ${materialsBlock("All Uploaded Materials", "Every material uploaded by the admin appears here.")}`;
+}
+
+function viewMaterials(title, subtitle) {
+  return `
+  ${demoNotice()}
+  ${materialsBlock(title, subtitle)}`;
+}
+
+function viewAbout() {
+  return `
+  <section class="about-hero">
+    <h1>About <span class="grad">Poly°Tech° Baramulla</span></h1>
+    <p>
+      A student-first platform built to make engineering study material actually reachable —
+      no paywalls, no broken links, no endless scrolling through random WhatsApp groups.
+    </p>
+  </section>
+
+  <div class="about-grid">
+    <div class="about-card">
+      <span class="ico">📚</span>
+      <h3>Organised Material</h3>
+      <p>Notes, PYQs, model papers and reference books sorted by semester and by exam — so you find it in seconds, not hours.</p>
+    </div>
+    <div class="about-card">
+      <span class="ico">🎯</span>
+      <h3>Exam Focused</h3>
+      <p>Curated for Diploma semester exams plus competitive JE exams: RRB JE, SSC JE, NHPC JE and JKSSB JE.</p>
+    </div>
+    <div class="about-card">
+      <span class="ico">🆓</span>
+      <h3>Always Free</h3>
+      <p>Every single file is free to download. Knowledge should never be locked behind a price tag.</p>
+    </div>
+    <div class="about-card">
+      <span class="ico">📱</span>
+      <h3>Any Device</h3>
+      <p>Designed mobile-first and desktop-ready — study from your phone between classes or from your laptop at night.</p>
+    </div>
+  </div>
+
+  <div class="prose">
+    <h2>Who is behind this? 👻</h2>
+    <p>
+      I'm <b>Er. Ghost</b> — an Electrical Engineering enthusiast from Baramulla, Kashmir.
+      I built this platform because I know exactly how painful it is to hunt for a single
+      previous year paper the night before an exam, or to realise the notes everyone was
+      talking about are stuck inside some expired Google Drive link.
+    </p>
+    <p>
+      Poly°Tech° Baramulla is my attempt to fix that. I collect, verify and organise
+      material so that any diploma student — from any polytechnic — can walk in and
+      walk out with exactly what they need. My goal is simple: <b>help students build a
+      better future in engineering</b>, one file at a time.
+    </p>
+
+    <h2>What you'll find here</h2>
+    <ul>
+      <li><b>Diploma Materials</b> — semester-wise notes, previous year question papers, model papers and textbooks for Electrical Engineering.</li>
+      <li><b>Competitive Exam Materials</b> — PYQs, notes and study material for RRB JE, SSC JE, NHPC JE and JKSSB JE level exams.</li>
+      <li><b>Quick search</b> — type any subject, semester or exam name and get instant results.</li>
+      <li><b>Clean downloads</b> — every card links straight to the file. No redirects, no ads.</li>
+    </ul>
+
+    <h2>A small request</h2>
+    <p>
+      This platform stays alive because students share. If you have good notes, a scanned
+      paper, or a book that helped you — send it in. Somewhere, a junior is stuck on exactly
+      that topic right now. Let's make their exam week a little less terrifying.
+    </p>
+    <p style="color:var(--muted);font-size:.85rem;margin-top:26px">
+      — <b>Er. Ghost</b> 👻 · Developed with ❤️ in Baramulla, Kashmir.
+    </p>
+  </div>`;
+}
+
+function viewDetail(id) {
+  const m = state.materials.find((x) => x.id === id);
+  if (!m) {
+    return `<section class="section">
+      <div class="empty">😕 Material not found. <a href="#/all">Browse all materials →</a></div>
+    </section>`;
+  }
+  const isDip = m.category === "diploma";
+  return `
+  <section class="section">
+    <a href="#/all" class="btn btn-ghost btn-sm" style="margin-bottom:18px">← Back to materials</a>
+    <div class="detail">
+      <div class="detail-img">
+        <img src="${escapeAttr(m.imageUrl || FALLBACK_IMG)}"
+             alt="${escapeAttr(m.title || "Preview")}"
+             onerror="this.onerror=null;this.src='${FALLBACK_IMG}'">
+      </div>
+      <div>
+        <h1>${escapeHtml(m.title || "Untitled Material")}</h1>
+        <div class="detail-meta">
+          <span class="pill ${isDip ? "cyan" : "violet"}">${isDip ? "Diploma" : "Competitive"}</span>
+          <span class="pill">${escapeHtml(m.type || "Material")}</span>
+          <span class="pill">${escapeHtml(m.section || "General")}</span>
+        </div>
+        <a class="btn btn-primary"
+           href="${escapeAttr(m.downloadUrl || "#")}"
+           target="_blank" rel="noopener noreferrer" data-action="download">
+           ⬇ Download Material</a>
+        ${state.isAdmin
+          ? `<button class="btn btn-danger" style="margin-top:10px"
+                     data-action="delete" data-id="${m.id}">🗑 Delete this material</button>`
+          : ""}
+        <p class="detail-note">
+          Files open in a new tab. If a link is broken or the file is missing,
+          please report it so it can be fixed quickly.
+        </p>
+      </div>
+    </div>
+  </section>`;
+}
+
+/* ---------- ADMIN LOGIN (transparent wallpaper) ---------- */
+function viewAdminLogin() {
+  if (state.isAdmin) {
+    return `<section class="section"><div class="empty">
+      ✅ You're already signed in as <b>${escapeHtml(state.user?.email || "admin")}</b>.
+      <br><br><a class="btn btn-primary" href="#/admin">Go to Admin Dashboard</a>
+    </div></section>`;
+  }
+
+  return `
+  <section class="login-page">
+    <div class="login-card">
+      <span class="login-badge">🔐 Restricted Area</span>
+      <h2>Admin Access</h2>
+      <p class="sub">Sign in with your Firebase Authentication account.</p>
+
+      ${!firebaseReady ? `
+        <div class="login-warn">
+          <span>⚠️</span>
+          <div><b>Firebase is not configured.</b> Paste your project config into the
+          <code>firebaseConfig</code> object inside this file to enable login.</div>
+        </div>` : ""}
+
+      <form id="loginForm" novalidate>
+        <label class="field">
+          <span>Email</span>
+          <input type="email" name="email" placeholder="admin@example.com"
+                 autocomplete="username" required>
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input type="password" name="password" placeholder="••••••••"
+                 autocomplete="current-password" required>
+        </label>
+        <button class="btn btn-primary" type="submit" id="loginBtn">Login</button>
+        <button class="btn btn-ghost" type="button" data-action="forgot-passwo"
+                style="margin-top:10px;width:100%">only admin access 😔?</button>
+      </form>
+
+      <div class="login-help">
+        <b>First time?</b> In Firebase Console → <b>Authentication</b>, enable
+        <b>Email/Password</b>, then create your admin user under <b>Users</b>.
+        Any registered account can log in unless you restrict it via
+        <code>ADMIN_EMAILS</code>.
+      </div>
+
+      <a class="back" href="#/home">← Back to home</a>
+    </div>
+  </section>`;
+}
+
+/* ---------- ADMIN DASHBOARD ---------- */
+function viewAdmin() {
+  if (!state.isAdmin) {
+    return `
+    <section class="section">
+      <div class="empty">
+        🔒 <b>Access denied.</b><br><br>
+        You must sign in with an authorised admin account to view this page.
+        <br><br>
+        <a class="btn btn-primary" href="#/admin-login">Admin Login</a>
+      </div>
+    </section>`;
+  }
+
+  const rows = state.materials.length
+    ? state.materials.map((m) => `
+        <tr>
+          <td>${escapeHtml(m.title || "-")}</td>
+          <td>${m.category === "diploma" ? "Diploma" : "Competitive"}</td>
+          <td>${escapeHtml(m.type || "-")}</td>
+          <td>${escapeHtml(m.section || "-")}</td>
+          <td class="td-actions">
+            <button class="btn btn-ghost btn-sm" data-action="edit" data-id="${m.id}">Edit</button>
+            <button class="btn btn-danger btn-sm" data-action="delete" data-id="${m.id}">Delete</button>
+          </td>
+        </tr>`).join("")
+    : `<tr><td colspan="5" style="text-align:center;padding:26px;color:var(--muted)">
+         No materials uploaded yet.</td></tr>`;
+
+  return `
+  ${demoNotice()}
+  <section class="section">
+    <div class="section-head">
+      <h2>Admin Dashboard</h2>
+      <div style="display:flex;gap:9px;align-items:center;flex-wrap:wrap">
+        <span class="pill cyan">${escapeHtml(state.user?.email || "admin")}</span>
+        <button class="btn btn-ghost btn-sm" data-action="logout">Logout</button>
+      </div>
+    </div>
+
+    <form class="admin-form" id="materialForm">
+      <h3 id="formTitle">📤 Upload New Material</h3>
+      <div class="form-grid">
+        <label class="field">
+          <span>Title *</span>
+          <input name="title" placeholder="e.g. Electrical Machines 3rd Sem Notes" required>
+        </label>
+        <label class="field">
+          <span>Category *</span>
+          <select name="category" required>
+            <option value="diploma">Diploma</option>
+            <option value="competitive">Competitive Exam</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Section / Exam *</span>
+          <input name="section" placeholder="e.g. Diploma 3rd Sem EE / RRB JE" required>
+        </label>
+        <label class="field">
+          <span>Material Type *</span>
+          <select name="type" required>
+            <option>Notes</option>
+            <option>PYQ</option>
+            <option>Model Paper</option>
+            <option>Books</option>
+            <option>Other Material</option>
+          </select>
+        </label>
+        <label class="field full">
+          <span>Preview Image URL</span>
+          <input name="imageUrl" type="url" placeholder="https://ik.imagekit.io/... (optional)">
+        </label>
+        <label class="field full">
+          <span>Download Link *</span>
+          <input name="downloadUrl" type="url" placeholder="https://drive.google.com/..." required>
+        </label>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit" id="submitBtn">Upload Material</button>
+        <button class="btn btn-ghost" type="button" data-action="reset-form">Reset</button>
+      </div>
+    </form>
+
+    <div class="section-head">
+      <h2>Manage Materials</h2>
+      <span class="count">${state.materials.length} total</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Title</th><th>Category</th><th>Type</th><th>Section</th><th>Actions</th></tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+  </section>`;
+}
+
+function viewNotFound() {
+  return `<section class="section"><div class="empty">
+    🚧 Page not found.<br><br><a class="btn btn-primary" href="#/home">Go Home</a>
+  </div></section>`;
+}
+
+/* ============================================================
+   12)  RENDER
+   ============================================================ */
+function render() {
+  const { route, id } = parseHash();
+  state.route = route;
+  closeMenu();
+
+  let html = "";
+  switch (route) {
+    case "home":         html = viewHome(); break;
+    case "diploma":      html = viewMaterials("Diploma Materials", "Semester-wise notes, PYQs, model papers & books for Electrical Engineering Diploma."); break;
+    case "competitive":  html = viewMaterials("Competitive Exam Materials", "RRB JE · SSC JE · NHPC JE · JKSSB JE — previous papers, notes & books."); break;
+    case "all":          html = viewMaterials("All Materials", "The complete library — diploma and competitive combined."); break;
+    case "about":        html = viewAbout(); break;
+    case "material":     html = viewDetail(id); break;
+    case "admin-login":  html = viewAdminLogin(); break;
+    case "admin":        html = viewAdmin(); break;
+    default:             html = viewNotFound();
+  }
+
+  $("#app").innerHTML = html;
+  updateNav(route);
+  refreshGrid();
+  window.scrollTo({ top: 0, behavior: "auto" });
+}
+
+function updateNav(route) {
+  document.querySelectorAll("#nav a").forEach((a) => {
+    const r = a.dataset.route;
+    const active = r === route || (route === "material" && r === "all");
+    a.classList.toggle("active", !!active);
+  });
+}
+
+function refreshGrid() {
+  const grid = document.getElementById("grid");
+  if (!grid) return;
+
+  const list = getFiltered();
+  const counter = document.getElementById("resultCount");
+  if (counter) counter.textContent = `${list.length} item${list.length === 1 ? "" : "s"}`;
+
+  if (state.loading) {
+    grid.innerHTML = `<div class="empty">⏳ Loading materials…</div>`;
+    return;
+  }
+  if (!list.length) {
+    grid.innerHTML = `<div class="empty">
+      😕 No materials found.<br><br>
+      <a href="#/all" data-action="clear-filters">Clear filters &amp; browse everything →</a>
+    </div>`;
+    return;
+  }
+  grid.innerHTML = list.map(cardHTML).join("");
+}
+
+/* ============================================================
+   13)  MENU
+   ============================================================ */
+function closeMenu() {
+  document.getElementById("nav")?.classList.remove("open");
+}
+document.getElementById("menuBtn")?.addEventListener("click", (e) => {
+  e.stopPropagation();
+  document.getElementById("nav")?.classList.toggle("open");
+});
+
+/* ============================================================
+   14)  GLOBAL EVENT DELEGATION
+   ============================================================ */
+document.addEventListener("click", async (e) => {
+  const el = e.target.closest("[data-action]");
+  if (!el) {
+    closeMenu();
+    return;
+  }
+
+  const action = el.dataset.action;
+  const id = el.dataset.id;
+
+  switch (action) {
+    case "open":
+      if (id) location.hash = "#/material/" + id;
+      break;
+
+    case "download":
+      e.stopPropagation();
+      break;
+
+    case "filter": {
+      state.typeFilter = el.dataset.filter;
+      document.querySelectorAll("#chips .chip").forEach((c) =>
+        c.classList.toggle("active", c.dataset.filter === state.typeFilter)
+      );
+      refreshGrid();
+      break;
+    }
+
+    case "clear-filters":
+      state.typeFilter = "all";
+      state.search = "";
+      {
+        const s = document.getElementById("searchInput");
+        if (s) s.value = "";
+      }
+      setTimeout(() => {
+        document.querySelectorAll("#chips .chip").forEach((c) =>
+          c.classList.toggle("active", c.dataset.filter === "all")
+        );
+        refreshGrid();
+      }, 0);
+      break;
+
+    case "scroll-grid":
+      document.getElementById("grid")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      break;
+
+    case "admin-gate":
+      location.hash = state.isAdmin ? "#/admin" : "#/admin-login";
+      break;
+
+    case "logout":
+      if (firebaseReady && auth) {
+        try { await signOut(auth); toast("Signed out successfully.", "success"); }
+        catch (err) { toast(err.message, "error"); }
+      }
+      state.user = null;
+      state.isAdmin = false;
+      location.hash = "#/home";
+      break;
+
+    case "forgot-password": {
+      if (!firebaseReady) { toast("Firebase is not configured yet.", "error"); break; }
+      const emailField = document.querySelector('#loginForm [name="email"]');
+      let email = (emailField?.value || "").trim();
+      if (!email) email = (prompt("Enter your admin email to receive a password reset link:") || "").trim();
+      if (!email) break;
+      try {
+        await sendPasswordResetEmail(auth, email);
+        toast("Password reset email sent. Check your inbox 📬", "success");
+      } catch (err) {
+        toast(prettyAuthError(err.code), "error");
+      }
+      break;
+    }
+
+    case "delete": {
+      e.stopPropagation();
+      if (!state.isAdmin) { toast("Not authorised.", "error"); return; }
+      if (!confirm("Delete this material permanently? This cannot be undone.")) return;
+
+      if (!firebaseReady) {
+        state.materials = state.materials.filter((m) => m.id !== id);
+        toast("Demo mode: material removed.", "success");
+        render();
+        return;
+      }
+      try {
+        await deleteDoc(doc(db, "materials", id));
+        toast("Material deleted 🗑️", "success");
+        await loadMaterials();
+      } catch (err) {
+        toast("Delete failed: " + err.message, "error");
+      }
+      break;
+    }
+
+    case "edit": {
+      const m = state.materials.find((x) => x.id === id);
+      if (!m) break;
+      const form = document.getElementById("materialForm");
+      if (!form) break;
+
+      form.querySelector('[name="title"]').value = m.title || "";
+      form.querySelector('[name="category"]').value = m.category || "diploma";
+      form.querySelector('[name="section"]').value = m.section || "";
+      form.querySelector('[name="type"]').value = m.type || "Notes";
+      form.querySelector('[name="imageUrl"]').value = m.imageUrl || "";
+      form.querySelector('[name="downloadUrl"]').value = m.downloadUrl || "";
+
+      state.editingId = id;
+      document.getElementById("formTitle").textContent = "✏️ Edit Material";
+      document.getElementById("submitBtn").textContent = "Update Material";
+      form.scrollIntoView({ behavior: "smooth", block: "center" });
+      break;
+    }
+
+    case "reset-form":
+      resetMaterialForm();
+      break;
+  }
+});
+
+/* Enter on a focused card opens it */
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Enter") return;
+  const card = e.target.closest?.('.card[data-action="open"]');
+  if (card) location.hash = "#/material/" + card.dataset.id;
+});
+
+/* ============================================================
+   15)  SEARCH SYNC (header + hero)
+   ============================================================ */
+document.addEventListener("input", (e) => {
+  if (e.target.id !== "searchInput" && e.target.id !== "heroSearch") return;
+
+  state.search = e.target.value;
+
+  const header = document.getElementById("searchInput");
+  const hero = document.getElementById("heroSearch");
+  if (header && header !== e.target) header.value = state.search;
+  if (hero && hero !== e.target) hero.value = state.search;
+
+  refreshGrid();
+});
+
+/* ============================================================
+   16)  FORMS
+   ============================================================ */
+document.addEventListener("submit", async (e) => {
+  if (e.target.id === "loginForm") { e.preventDefault(); await handleLogin(e.target); }
+  if (e.target.id === "materialForm") { e.preventDefault(); await handleSaveMaterial(e.target); }
+});
+
+async function handleLogin(form) {
+  if (!firebaseReady) {
+    toast("Firebase is not configured. Paste your firebaseConfig first.", "error");
+    return;
+  }
+
+  const fd = new FormData(form);
+  const email = String(fd.get("email") || "").trim();
+  const password = String(fd.get("password") || "");
+
+  if (!email || !password) { toast("Please enter email and password.", "error"); return; }
+
+  const btn = document.getElementById("loginBtn");
+  const original = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = "Signing in…";
+
+  try {
+    const cred = await signInWithEmailAndPassword(auth, email, password);
+    const user = cred.user;
+
+    /* Whitelist check (empty array = any registered user allowed) */
+    if (!evaluateAdmin(user)) {
+      await signOut(auth);
+      toast("This account is not authorised for admin access.", "error");
+      btn.disabled = false;
+      btn.textContent = original;
+      return;
+    }
+
+    /* Set state BEFORE navigation to avoid a race with onAuthStateChanged */
+    state.user = user;
+    state.isAdmin = true;
+
+    toast("Welcome back, Admin 👻", "success");
+    location.hash = "#/admin";
+    render(); // render immediately — don't wait for the async auth listener
+  } catch (err) {
+    console.error("Login error:", err);
+    toast(prettyAuthError(err.code), "error");
+    btn.disabled = false;
+    btn.textContent = original;
+  }
+}
+
+function resetMaterialForm() {
+  const form = document.getElementById("materialForm");
+  if (!form) return;
+  form.reset();
+  state.editingId = null;
+  const t = document.getElementById("formTitle");
+  const b = document.getElementById("submitBtn");
+  if (t) t.textContent = "📤 Upload New Material";
+  if (b) { b.textContent = "Upload Material"; b.disabled = false; }
+}
+
+async function handleSaveMaterial(form) {
+  if (!state.isAdmin) { toast("Not authorised.", "error"); return; }
+
+  const fd = new FormData(form);
+  const data = {
+    title:       String(fd.get("title") || "").trim(),
+    category:    String(fd.get("category") || "diploma"),
+    section:     String(fd.get("section") || "").trim(),
+    type:        String(fd.get("type") || "Notes"),
+    imageUrl:    String(fd.get("imageUrl") || "").trim(),
+    downloadUrl: String(fd.get("downloadUrl") || "").trim()
+  };
+
+  if (!data.title || !data.section || !data.downloadUrl) {
+    toast("Title, section and download link are required.", "error");
+    return;
+  }
+
+  if (!firebaseReady) {
+    toast("Demo mode — connect Firebase to save materials.", "error");
+    return;
+  }
+
+  const btn = document.getElementById("submitBtn");
+  const original = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = "Saving…";
+
+  try {
+    if (state.editingId) {
+      await updateDoc(doc(db, "materials", state.editingId), data);
+      toast("Material updated ✅", "success");
+    } else {
+      await addDoc(collection(db, "materials"), { ...data, createdAt: serverTimestamp() });
+      toast("Material uploaded ✅", "success");
+    }
+    state.editingId = null;
+    await loadMaterials();
+  } catch (err) {
+    console.error(err);
+    toast("Save failed: " + err.message, "error");
+    btn.disabled = false;
+    btn.textContent = original;
+  }
+}
+
+/* ============================================================
+   17)  AUTH STATE LISTENER
+   ============================================================ */
+if (firebaseReady && auth) {
+  setPersistence(auth, browserLocalPersistence).catch(() => {});
+
+  onAuthStateChanged(auth, async (user) => {
+    if (user && !evaluateAdmin(user)) {
+      /* Signed-in but not whitelisted → kick them out */
+      state.user = null;
+      state.isAdmin = false;
+      toast("This account is not authorised for admin access.", "error");
+      try { await signOut(auth); } catch (_) {}
+    } else {
+      state.user = user;
+      state.isAdmin = !!user;
+    }
+
+    const { route } = parseHash();
+    if (route === "admin" || route === "admin-login") render();
+    else updateNav(route);
+  });
+}
+
+/* ============================================================
+   18)  BOOT
+   ============================================================ */
+(function boot() {
+  startCreditTyping();
+
+  if (!location.hash) location.hash = "#/home";
+  window.addEventListener("hashchange", render);
+
+  render();          // first paint (loading state)
+  loadMaterials();   // then load from Firestore / demo
+})();
+</script>
+</body>
+</html>
